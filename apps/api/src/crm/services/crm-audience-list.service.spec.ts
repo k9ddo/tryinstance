@@ -22,6 +22,7 @@ describe('CrmAudienceListService.getAudienceLists', () => {
     const findMany = vi.fn().mockResolvedValue([makeList('list-empty', 'Empty')]);
     const queryRaw = vi.fn().mockResolvedValue([]);
     const prisma = {
+      audienceList: { findMany },
       client: {
         audienceList: { findMany },
         $queryRaw: queryRaw,
@@ -55,6 +56,7 @@ describe('CrmAudienceListService.getAudienceLists', () => {
       { audienceListId: 'list-mixed', totalContacts: 4, emailCount: 3, phoneCount: 2 },
     ]);
     const prisma = {
+      audienceList: { findMany },
       client: {
         audienceList: { findMany },
         $queryRaw: queryRaw,
@@ -92,6 +94,7 @@ describe('CrmAudienceListService.getAudienceLists', () => {
     const findMany = vi.fn().mockResolvedValue([]);
     const queryRaw = vi.fn();
     const prisma = {
+      audienceList: { findMany },
       client: {
         audienceList: { findMany },
         $queryRaw: queryRaw,
